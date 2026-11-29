@@ -2,7 +2,7 @@ export const Guya = 'guya.moe'
 
 export enum SiteType {
   Webtoons = 'webtoons.com',
-  Mangakakalot = 'kakamanga.com',
+  Mangakakalot = 'mangakakalot.gg',
   MangaDex = 'mangadex.org',
   HiperDEX = 'hiperdex.com',
   AsuraScans = 'asurascans.com',
@@ -12,13 +12,13 @@ export enum SiteType {
   Tapas = 'tapas.io',
   Comikey = 'comikey.com',
   Tappytoon = 'tappytoon.com',
-  Kagane = 'kagane.si',
+  Kagane = 'kagane.moe',
 }
 
 export enum SiteName {
   'webtoons.com' = 'Webtoons',
   'likemanga.in' = 'LikeManga',
-  'kakamanga.com' = 'Mangakakalot',
+  'mangakakalot.gg' = 'Mangakakalot',
   'mangadex.org' = 'MangaDex',
   'hiperdex.com' = 'HiperDEX',
   'asurascans.com' = 'Asura Scans',
@@ -29,7 +29,7 @@ export enum SiteName {
   'tapas.io' = 'Tapas',
   'comikey.com' = 'Comikey',
   'tappytoon.com' = 'Tappytoon',
-  'kagane.si' = 'Kagane',
+  'kagane.moe' = 'Kagane',
 }
 
 export enum SiteState {

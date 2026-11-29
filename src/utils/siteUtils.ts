@@ -20,6 +20,7 @@ export const siteAliases = [
   { url: 'kagane.cx', site: SiteType.Kagane },
   { url: 'kagane.moe', site: SiteType.Kagane },
   { url: 'kagane.net', site: SiteType.Kagane },
+  { url: 'kagane.si', site: SiteType.Kagane },
 ]
 
 export function getUrl(url: string): string {
