@@ -66,7 +66,7 @@ export default {
     errors: Ref<NotifyOptions[]>
     mobileView: Ref<boolean, boolean>
     itemSize: Ref<'sm' | 'md'>
-    dialogRef: Ref<QDialog | undefined>
+    dialogRef: Ref<QDialog | null>
     onDialogHide: () => void
     onOKClick: (payload?: unknown) => void
   } {

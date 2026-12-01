@@ -3,7 +3,7 @@ import { SiteType } from 'src/enums/siteEnum'
 import type { HttpRequest } from 'src/interfaces/httpRequest'
 import { requestHandler } from 'src/services/requestService'
 import { getDateFromNow, parseHtmlFromString, titleContainsQuery } from 'src/utils/siteUtils'
-import type { Manga } from '../manga'
+import { Manga } from '../manga'
 import { BaseData, BaseSite } from './baseSite'
 import qs from 'qs'
 
@@ -19,6 +19,14 @@ interface ChaptersResponse {
   data: {
     chapters: Chapter[]
   }
+}
+
+interface SearchResponse {
+  id: number
+  name: string
+  thumb: string
+  url: string
+  chapterLatest: string
 }
 
 class MangakakalotData extends BaseData {
@@ -105,6 +113,17 @@ export class Mangakakalot extends BaseSite {
     }
   }
 
+  protected override getImage(data: MangakakalotData): string {
+    const url = data.image?.getAttribute('content') ?? ''
+    if (url.startsWith('/')) return `${this.getUrl()}${url}`
+
+    return url
+  }
+
+  protected override getTitle(data: MangakakalotData): string {
+    return data.title?.getAttribute('content')?.trim() ?? ''
+  }
+
   protected async readUrlImpl(url: string): Promise<Error | Manga> {
     const request: HttpRequest = { method: 'GET', url }
     this.trySetUserAgent(request)
@@ -117,8 +136,8 @@ export class Mangakakalot extends BaseSite {
     if (!chapter) return new Error('No chapter found')
 
     const data = new MangakakalotData(chapter, url)
-    data.image = doc.querySelectorAll('.manga-info-pic img')[0]
-    data.title = doc.querySelectorAll('.manga-info-text h1')[0]
+    data.image = doc.querySelectorAll('meta[property="og:image"]')[0]
+    data.title = doc.querySelectorAll('meta[property="og:image:alt"]')[0]
 
     return this.buildManga(data)
   }
@@ -144,29 +163,23 @@ export class Mangakakalot extends BaseSite {
   protected async searchImpl(query: string): Promise<Error | Manga[]> {
     const request: HttpRequest = {
       method: 'GET',
-      url: `${this.getUrl()}/search/story/${this.changeAlias(query)}`,
+      url: `${this.getUrl()}/home/search/json?searchword=${this.changeAlias(query)}`,
       headers: {
         referer: `${this.getUrl()}/`,
       },
     }
-    const response = await requestHandler.sendRequest(request)
 
-    const doc = await parseHtmlFromString(response.data)
-    const searchItems = doc.querySelectorAll('.story_item')
+    const response = await requestHandler.sendRequest(request)
+    const searchResponse = JSON.parse(response.data) as SearchResponse[]
     const mangaList = []
 
-    for (const item of searchItems) {
-      const url = item.querySelectorAll('a')[0]?.getAttribute('href')
-      if (!url) continue
+    for (const item of searchResponse) {
+      const manga = new Manga(`${this.getUrl()}${item.url}`, this.siteType)
+      manga.title = item.name
+      manga.image = item.thumb
+      manga.chapter = item.chapterLatest
 
-      const data = new BaseData(url)
-      data.title = item.querySelectorAll('.story_name')[0]
-      data.image = item.querySelectorAll('img')[0]
-      data.chapter = item.querySelectorAll('.story_chapter')[0]
-
-      const manga = this.buildManga(data)
       if (!titleContainsQuery(query, manga.title)) continue
-
       mangaList.push(manga)
     }
 

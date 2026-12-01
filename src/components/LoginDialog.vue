@@ -64,7 +64,7 @@ export default {
   emits: [...useDialogPluginComponent.emits],
 
   setup(): {
-    dialogRef: Ref<QDialog | undefined>
+    dialogRef: Ref<QDialog | null>
     onDialogHide: () => void
     onOKClick: () => void
     onCancelClick: () => void

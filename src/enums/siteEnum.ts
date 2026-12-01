@@ -2,7 +2,7 @@ export const Guya = 'guya.moe'
 
 export enum SiteType {
   Webtoons = 'webtoons.com',
-  Mangakakalot = 'mangakakalot.gg',
+  Mangakakalot = 'mangagoku.com',
   MangaDex = 'mangadex.org',
   HiperDEX = 'hiperdex.com',
   AsuraScans = 'asurascans.com',
@@ -18,7 +18,7 @@ export enum SiteType {
 export enum SiteName {
   'webtoons.com' = 'Webtoons',
   'likemanga.in' = 'LikeManga',
-  'mangakakalot.gg' = 'Mangakakalot',
+  'mangagoku.com' = 'Mangakakalot',
   'mangadex.org' = 'MangaDex',
   'hiperdex.com' = 'HiperDEX',
   'asurascans.com' = 'Asura Scans',

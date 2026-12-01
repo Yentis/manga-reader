@@ -2,7 +2,6 @@ import type { Event } from 'electron'
 import { app, BrowserWindow, ipcMain, Menu, net, session } from 'electron'
 import { ElectronBlocker } from '@ghostery/adblocker-electron'
 import qs from 'qs'
-import fetch from 'isomorphic-fetch'
 import moment from 'moment'
 import path from 'path'
 import type { HttpRequest } from 'src/interfaces/httpRequest'
@@ -14,9 +13,6 @@ const currentDir = fileURLToPath(new URL('.', import.meta.url))
 let mainWindow: BrowserWindow | undefined
 let queryString: qs.ParsedQs | undefined
 let oauthType: string | undefined
-
-app.userAgentFallback =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) old-airport-include/1.0.0 Chrome Electron/7.1.7 Safari/537.36'
 
 async function createWindow(): Promise<void> {
   const menu = Menu.buildFromTemplate([
